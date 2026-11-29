@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Header from './header.jsx'
-import Home from './home.jsx'
-import Memories from './memories.jsx'
+import Header from './components/Header'
+import Home from './pages/Home'
+import Memories from './pages/Memories'
 import About from './about.jsx'
 
 export default function App() {
