@@ -12,7 +12,8 @@ export default function Memories() {
   const [memories, setMemories] = useState(() => {
     try {
       const saved = localStorage.getItem('memories')
-      return saved ? JSON.parse(saved) : starterMemories
+      const parsed = saved ? JSON.parse(saved) : starterMemories
+      return Array.isArray(parsed) ? parsed : starterMemories
     } catch {
       return starterMemories
     }
@@ -21,7 +22,11 @@ export default function Memories() {
   const [filter, setFilter] = useState('all')
 
   useEffect(() => {
-    localStorage.setItem('memories', JSON.stringify(memories))
+    try {
+      localStorage.setItem('memories', JSON.stringify(memories))
+    } catch {
+      // Large photos can exceed localStorage limits; the current session stays usable.
+    }
   }, [memories])
 
   function addMemory(memory) {
@@ -42,7 +47,7 @@ export default function Memories() {
     : memories.filter((memory) => memory.collection === filter)
 
   return (
-    <section className="page">
+    <section className="page" id="memories">
       <div className="page-head">
         <h2>memories</h2>
         <button className="btn" type="button" onClick={() => setShowForm((open) => !open)}>
