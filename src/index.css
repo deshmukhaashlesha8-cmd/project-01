@@ -76,3 +76,13 @@ main { max-width: 1100px; margin: auto; padding: 0 5vw; }
 html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 .about-text { font: 500 1.7rem/1.4 'Playfair Display', serif; color: var(--ink); max-width: 680px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.btn-small { padding: 8px 18px; font-size: .88rem; }
+.pills { margin: 26px 0; }
+.pills span { display: inline-block; border: 1px solid var(--line); padding: 4px 16px; border-radius: 99px; margin: 0 8px 8px 0; font-size: .9rem; color: var(--soft); }
+.teaser { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+.teaser-card { height: 200px; border-radius: 18px; filter: blur(8px); }
+.teaser-lock { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 500; }
+.login { max-width: 420px; margin: 0 auto; padding: 80px 5vw; display: grid; gap: 18px; }
+.login h1 { font-size: 2.6rem; font-style: italic; }
+.login a { color: var(--wine); }
