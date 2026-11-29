@@ -1,18 +1,29 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { supabase } from '../services/supabase'
 
 export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  const navigate = useNavigate()
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     if (!email.trim() || !password) {
       setMessage('Please fill in both boxes')
       return
     }
-    setMessage('Real login arrives in the next step ✦')
+    setBusy(true)
+    setMessage('')
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
+    setBusy(false)
+    if (error) {
+      setMessage('Email or password is not right')
+      return
+    }
+    navigate('/app')
   }
 
   return (
@@ -23,7 +34,7 @@ export default function Login() {
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" aria-label="Email" />
         <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" aria-label="Password" />
         {message && <p className="error">{message}</p>}
-        <button className="btn" type="submit">log in</button>
+        <button className="btn" type="submit" disabled={busy}>{busy ? 'logging in…' : 'log in'}</button>
       </form>
       <Link to="/">← back to overview</Link>
     </main>

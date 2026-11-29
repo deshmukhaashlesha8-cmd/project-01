@@ -1,87 +1,81 @@
 import { useEffect, useState } from 'react'
-import AddMemory from '../components/AddMemory'
 import MemoryCard from '../components/MemoryCard'
-
-const starterMemories = [
-  { id: 'starter-1', title: 'golden afternoon', date: 'Sep 2025', collection: 'moments', emoji: '🌼', height: 220 },
-  { id: 'starter-2', title: 'coffee & conversations', date: 'Oct 2025', collection: 'friends', emoji: '☕', height: 290 },
-  { id: 'starter-3', title: 'the long way home', date: 'Nov 2025', collection: 'trips', emoji: '🚲', height: 180 },
-]
+import AddMemory from '../components/AddMemory'
+import { listMemories, addMemory, deleteMemory } from '../services/memories'
 
 export default function Memories() {
-  const [memories, setMemories] = useState(() => {
-    try {
-      const saved = localStorage.getItem('memories')
-      const parsed = saved ? JSON.parse(saved) : starterMemories
-      return Array.isArray(parsed) ? parsed : starterMemories
-    } catch {
-      return starterMemories
-    }
-  })
-  const [showForm, setShowForm] = useState(false)
+  const [memories, setMemories] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [filter, setFilter] = useState('all')
+  const [showForm, setShowForm] = useState(false)
+
+  async function load() {
+    try {
+      setMemories(await listMemories())
+      setError('')
+    } catch (e) {
+      console.error(e)
+      setError('Could not load your memories. Please refresh the page.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
   useEffect(() => {
-    try {
-      localStorage.setItem('memories', JSON.stringify(memories))
-    } catch {
-      // Large photos can exceed localStorage limits; the current session stays usable.
-    }
-  }, [memories])
+    load()
+  }, [])
 
-  function addMemory(memory) {
-    setMemories((current) => [
-      ...current,
-      { ...memory, id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}` },
-    ])
+  async function handleAdd(data) {
+    await addMemory(data)
+    await load()
+    setFilter('all')
     setShowForm(false)
   }
 
-  function deleteMemory(id) {
-    setMemories((current) => current.filter((memory) => memory.id !== id))
+  async function handleDelete(memory) {
+    if (!window.confirm('Remove this memory?')) return
+    try {
+      await deleteMemory(memory)
+      await load()
+    } catch (e) {
+      console.error(e)
+      setError('Could not remove it. Please try again.')
+    }
   }
 
-  const collections = ['all', ...new Set(memories.map((memory) => memory.collection))]
-  const visibleMemories = filter === 'all'
-    ? memories
-    : memories.filter((memory) => memory.collection === filter)
+  const collections = ['all', ...new Set(memories.map((m) => m.collection))]
+  const shown = filter === 'all' ? memories : memories.filter((m) => m.collection === filter)
 
   return (
     <section className="page" id="memories">
       <div className="page-head">
         <h2>memories</h2>
-        <button className="btn" type="button" onClick={() => setShowForm((open) => !open)}>
-          {showForm ? 'close' : '+ add memory'}
-        </button>
+        <button className="btn" onClick={() => setShowForm(true)}>add a memory</button>
       </div>
 
-      {showForm && (
-        <AddMemory onAdd={addMemory} onCancel={() => setShowForm(false)} />
-      )}
+      {showForm && <AddMemory onAdd={handleAdd} onCancel={() => setShowForm(false)} />}
+      {error && <p className="error">{error}</p>}
 
-      <div className="chips" aria-label="Memory collections">
-        {collections.map((collection) => (
-          <button
-            key={collection}
-            type="button"
-            className={`chip ${filter === collection ? 'on' : ''}`}
-            onClick={() => setFilter(collection)}
-          >
-            {collection}
+      <div className="chips">
+        {collections.map((c) => (
+          <button key={c} className={c === filter ? 'chip on' : 'chip'} onClick={() => setFilter(c)}>
+            {c}
           </button>
         ))}
       </div>
 
-      <div className="board">
-        {visibleMemories.map((memory, index) => (
-          <MemoryCard
-            key={memory.id}
-            memory={memory}
-            index={index}
-            onDelete={deleteMemory}
-          />
-        ))}
-      </div>
+      {loading ? (
+        <p>loading…</p>
+      ) : shown.length === 0 ? (
+        <p>Nothing here yet. Add your first memory.</p>
+      ) : (
+        <div className="board">
+          {shown.map((m, i) => (
+            <MemoryCard key={m.id} memory={m} index={i} onDelete={handleDelete} />
+          ))}
+        </div>
+      )}
     </section>
   )
 }

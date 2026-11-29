@@ -86,3 +86,5 @@ html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 .login { max-width: 420px; margin: 0 auto; padding: 80px 5vw; display: grid; gap: 18px; }
 .login h1 { font-size: 2.6rem; font-style: italic; }
 .login a { color: var(--wine); }
+.center { text-align: center; padding: 120px 0; color: var(--soft); }
+.btn:disabled { opacity: .6; cursor: wait; }
