@@ -143,3 +143,31 @@ html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 .song em { color: var(--soft); font-style: normal; font-size: .9rem; }
 .song.on { border-color: var(--wine); }
 @media (prefers-reduced-motion: reduce) { .play .reel { animation: none; } }
+
+/* ---- phone ---- */
+.logo { flex: none; }
+.header nav { flex: none; }
+@media (max-width: 640px) {
+  .header { padding: 10px 20px; gap: 16px; overflow-x: auto; }
+  .header nav { gap: 18px; white-space: nowrap; }
+  .header nav a, .header nav .link { padding: 10px 0; }
+  .hero h1 { font-size: clamp(2.8rem, 15vw, 4.5rem); }
+  .lead { margin: 20px 0 24px; }
+  .page-head { margin-bottom: 20px; }
+  .board { columns: 2; column-gap: 10px; }
+  .memory { margin-bottom: 16px; }
+  .memory-img { border-radius: 14px; font-size: 2rem; }
+  .chips { gap: 4px 18px; }
+  .chip { padding: 8px 0; }
+  .btn { padding: 13px 22px; }
+  .add-form { padding: 16px; max-width: none; }
+  .owner-bar { padding: 14px 16px; }
+  .teaser { gap: 8px; }
+  .teaser-card { height: 120px; border-radius: 14px; }
+  .player { gap: 18px; justify-content: center; }
+  .now { width: 100%; text-align: center; }
+  .now h3 { font-size: 1.5rem; }
+  .about-text { font-size: 1.35rem; }
+  .login { padding: 50px 20px; }
+  .lightbox { padding: 16px; }
+}
