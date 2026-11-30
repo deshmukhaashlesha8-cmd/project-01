@@ -36,7 +36,10 @@ export default function Memories({ userId, isOwner }) {
   }, [open])
 
   async function handleAdd(data) {
-    await addMemory(data)
+    const list = data.files.length ? data.files : [null]
+    for (const file of list) {
+      await addMemory({ title: data.title, date: data.date, collection: data.collection, file })
+    }
     await load()
     setFilter('all')
     setShowForm(false)

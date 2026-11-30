@@ -203,3 +203,23 @@ html { scroll-behavior: smooth; scroll-padding-top: 70px; }
   .collage .sticky { width: 180px; font-size: .95rem; }
   .url-pill { bottom: 30%; font-size: .66rem; }
 }
+
+/* ---- sticker board ---- */
+.board-sec { padding: 10px 0 50px; }
+.board-canvas { position: relative; height: 460px; border: 1px dashed var(--line); border-radius: 22px; background: var(--paper); overflow: hidden; touch-action: pan-y; }
+.bi { position: absolute; user-select: none; -webkit-user-select: none; }
+.bi.own { cursor: grab; touch-action: none; }
+.bi.sel { outline: 2px dashed var(--wine); outline-offset: 6px; }
+.bi.sticker span { display: block; font-size: 3.6rem; line-height: 1; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 5px #33272040); }
+.bi.note { width: 150px; padding: 18px 12px 12px; color: #332720; box-shadow: 2px 8px 16px #33272026; }
+.bi.note::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; background: #33272012; }
+.bi.note p, .bi.note textarea { display: block; margin: 0; width: 100%; min-height: 64px; font: italic 1rem/1.35 'Playfair Display', Georgia, serif; color: #332720; background: none; border: 0; resize: none; }
+.bi.note textarea:focus { outline: 1px dashed #33272066; }
+.board-hint { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; text-align: center; color: var(--soft); font: italic 1.15rem 'Playfair Display', serif; pointer-events: none; }
+.tray { display: grid; gap: 8px; margin-top: 14px; }
+.tray-row { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.tray-s { all: unset; cursor: pointer; font-size: 1.7rem; line-height: 1; padding: 8px; border-radius: 12px; }
+.tray-s:hover { background: var(--paper); }
+.tray-n { all: unset; cursor: pointer; padding: 8px 16px; border-radius: 99px; color: #332720; font-size: .85rem; border: 1px solid #33272022; }
+.tray-s:focus-visible, .tray-n:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+@media (max-width: 640px) { .board-canvas { height: 380px; } .bi.sticker span { font-size: 3rem; } .bi.note { width: 130px; } }

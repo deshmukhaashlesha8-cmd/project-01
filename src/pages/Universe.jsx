@@ -5,6 +5,7 @@ import Home from './Home'
 import Memories from './Memories'
 import About from './About'
 import OnRepeat from '../components/OnRepeat'
+import Board from '../components/Board'
 import VisibilityPicker from '../components/VisibilityPicker'
 import EditProfile from '../components/EditProfile'
 import useSession from '../hooks/useSession'
@@ -67,6 +68,7 @@ export default function Universe() {
           </div>
         )}
         <Home profile={profile} />
+        <Board userId={profile.id} isOwner={isOwner} />
         <Memories userId={profile.id} isOwner={isOwner} />
         <OnRepeat userId={profile.id} isOwner={isOwner} />
         <About profile={profile} isOwner={isOwner} />
