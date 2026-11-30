@@ -88,3 +88,58 @@ html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 .login a { color: var(--wine); }
 .center { text-align: center; padding: 120px 0; color: var(--soft); }
 .btn:disabled { opacity: .6; cursor: wait; }
+.footer-cta { text-align: center; padding: 70px 0 100px; border-top: 1px solid var(--line); }
+.footer-cta p { font: italic 1.4rem 'Playfair Display', serif; margin: 0 0 18px; color: var(--ink); }
+.note { color: var(--soft); margin: 0; font-size: .9rem; }
+
+.vis-bar { padding: 26px 0 0; display: grid; gap: 4px; justify-items: start; }
+.vis-bar .chips { margin: 6px 0 0; }
+.vis-copy { margin-left: 0; }
+.edit-bar { margin-top: 10px; }
+.add-form textarea { font: inherit; padding: 11px 14px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; width: 100%; min-height: 120px; resize: vertical; }
+
+/* ---- look & feel ---- */
+.hero { position: relative; }
+.star { position: absolute; color: var(--pop); pointer-events: none; animation: tw 3.6s ease-in-out infinite; }
+@keyframes tw { 50% { transform: scale(1.2) rotate(12deg); opacity: .6; } }
+.page h2::after { content: " ✦"; color: var(--pop); font-size: .45em; vertical-align: super; font-style: normal; }
+.sticky { position: relative; width: 230px; padding: 24px 18px 18px; color: #332720; font: italic 1.08rem/1.4 'Playfair Display', Georgia, serif; box-shadow: 2px 8px 16px #33272026; }
+.sticky::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 12px; background: #33272012; }
+.sticky.sm { width: auto; max-width: 230px; padding: 20px 14px 12px; font-size: .95rem; }
+.hs { position: absolute; right: 0; top: 130px; background: #F2D5CE; transform: rotate(3deg); }
+.memory-open { all: unset; display: block; width: 100%; cursor: pointer; }
+.memory-open:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.memory-img { transition: opacity .2s; }
+.memory-open:hover .memory-img { opacity: .88; }
+.lightbox { border: 0; border-radius: 22px; background: var(--paper); color: var(--ink); width: min(520px, 92vw); padding: 22px; box-shadow: 0 20px 60px #33272055; }
+.lightbox::backdrop { background: #33272088; }
+.lightbox img { width: 100%; display: block; border-radius: 16px; margin-bottom: 12px; }
+.lightbox h3 { font-size: 1.6rem; margin-bottom: 4px; }
+.lightbox .btn { margin-top: 16px; }
+.owner-bar { margin-top: 24px; padding: 16px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; display: grid; gap: 6px; }
+.owner-bar .vis-bar { padding: 0; }
+.owner-bar .add-form { border: 0; padding: 0; background: none; margin: 8px 0 0; max-width: none; }
+.footer { text-align: center; padding: 50px 5vw 70px; color: var(--soft); font-size: .9rem; }
+@media (max-width: 640px) { .hs { position: static; display: inline-block; margin-top: 34px; } .hero { padding: 70px 0 60px; } .page { padding: 60px 0; } }
+@media (prefers-reduced-motion: reduce) { .star { animation: none; } html { scroll-behavior: auto; } }
+
+/* ---- on repeat ---- */
+.player { display: flex; gap: 34px; align-items: center; flex-wrap: wrap; margin-bottom: 30px; }
+.tape { all: unset; cursor: pointer; width: min(300px, 80vw); flex: none; }
+.tape:focus-visible { outline: 2px solid var(--wine); outline-offset: 6px; border-radius: 12px; }
+.tape svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 12px #33272030); }
+.reel { transform-box: fill-box; transform-origin: center; }
+.play .reel { animation: sp 3s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.now h3 { font-size: 1.8rem; font-style: italic; margin: 4px 0 0; }
+.now p { margin: 0 0 16px; color: var(--soft); }
+.now a { margin-left: 14px; color: var(--wine); font-size: .92rem; }
+.songs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 26px; }
+.song-item { display: grid; gap: 4px; justify-items: start; }
+.song { all: unset; cursor: pointer; width: 100%; box-sizing: border-box; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.song:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.song span { grid-row: span 2; color: var(--pop); }
+.song b { font-weight: 500; }
+.song em { color: var(--soft); font-style: normal; font-size: .9rem; }
+.song.on { border-color: var(--wine); }
+@media (prefers-reduced-motion: reduce) { .play .reel { animation: none; } }

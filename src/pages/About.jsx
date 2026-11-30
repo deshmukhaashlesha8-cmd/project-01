@@ -1,11 +1,9 @@
-export default function About() {
+export default function About({ profile, isOwner }) {
+  const text = profile.about || (isOwner ? 'Your story goes here.' : 'Nothing written here yet.')
   return (
     <section className="page" id="about">
-      <h2>about me</h2>
-      <p className="about-text">
-        Computer engineering student. Builder of odd little worlds. Cute on the outside,
-        dangerous with a laptop. This is allboutashhhhh, and nobody else gets to write my story.
-      </p>
+      <h2>about</h2>
+      <p className="about-text">{text}</p>
     </section>
   )
 }

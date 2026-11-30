@@ -36,6 +36,7 @@ export default function Login() {
         {message && <p className="error">{message}</p>}
         <button className="btn" type="submit" disabled={busy}>{busy ? 'logging in…' : 'log in'}</button>
       </form>
+      <p>New here? <Link to="/signup">make your universe</Link></p>
       <Link to="/">← back to overview</Link>
     </main>
   )

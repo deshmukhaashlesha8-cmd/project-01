@@ -18,7 +18,8 @@ export default function Overview() {
             A quiet place for my photos, memories and little thoughts.
             No followers, no likes. Just mine.
           </p>
-          <Link to="/login" className="btn">log in to see everything</Link>
+          <Link to="/login" className="btn">log in to see everything</Link>{' '}
+          <Link to="/signup" className="btn btn-ghost">make your own universe</Link>
         </section>
 
         <section className="page">

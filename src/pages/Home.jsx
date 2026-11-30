@@ -1,13 +1,22 @@
-export default function Home() {
+export default function Home({ profile }) {
+  const words = profile.universe_name.split(' ')
+  const last = words.pop()
   return (
     <section className="hero" id="home">
-      <p className="tag">its all about ashhhhh~</p>
-      <h1>my little<br /><i>universe.</i></h1>
+      <span className="star" style={{ top: 70, right: '32%', fontSize: '1.6rem' }}>✦</span>
+      <span className="star" style={{ top: 230, right: '12%', fontSize: '1rem', animationDelay: '1.2s' }}>✧</span>
+      <span className="star" style={{ bottom: 70, left: '46%', fontSize: '1.3rem', animationDelay: '2.2s' }}>★</span>
+      <div className="sticky hs">hello, i'm @{profile.username} ♡<br />welcome in ✦</div>
+      <p className="tag">{profile.tagline || `@${profile.username}`}</p>
+      <h1>
+        {words.length > 0 && <>{words.join(' ')}<br /></>}
+        <i>{last}.</i>
+      </h1>
       <p className="lead">
-        A quiet place for my photos, memories and little thoughts.
-        No followers, no likes. Just mine.
+        A quiet place for photos, memories and little thoughts.
+        No followers, no likes.
       </p>
-      <a href="#memories" className="btn">see my memories</a>
+      <a href="#memories" className="btn">see memories</a>
     </section>
   )
 }

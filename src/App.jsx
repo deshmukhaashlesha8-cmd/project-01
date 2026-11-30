@@ -1,7 +1,9 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Overview from './pages/Overview'
 import Login from './pages/Login'
-import FullSite from './pages/FullSite'
+import Signup from './pages/Signup'
+import Universe from './pages/Universe'
+import MyUniverse from './pages/MyUniverse'
 import ProtectedRoute from './components/ProtectedRoute'
 
 export default function App() {
@@ -10,11 +12,13 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Overview />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/u/:username" element={<Universe />} />
         <Route
           path="/app"
           element={
             <ProtectedRoute>
-              <FullSite />
+              <MyUniverse />
             </ProtectedRoute>
           }
         />

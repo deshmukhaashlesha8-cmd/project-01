@@ -1,7 +1,7 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../services/supabase'
 
-export default function Header() {
+export default function Header({ isOwner, signedIn }) {
   const navigate = useNavigate()
 
   async function logOut() {
@@ -11,12 +11,20 @@ export default function Header() {
 
   return (
     <header className="header">
-      <a href="#home" className="logo">p-01</a>
+      <Link to="/" className="logo">p-01</Link>
       <nav>
         <a href="#home">home</a>
         <a href="#memories">memories</a>
+        <a href="#repeat">on repeat</a>
         <a href="#about">about</a>
-        <button className="link" onClick={logOut}>log out</button>
+        {signedIn ? (
+          <>
+            {!isOwner && <Link to="/app" className="link">my universe</Link>}
+            <button className="link" onClick={logOut}>log out</button>
+          </>
+        ) : (
+          <Link to="/login" className="link">log in</Link>
+        )}
       </nav>
     </header>
   )
