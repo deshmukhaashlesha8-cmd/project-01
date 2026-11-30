@@ -66,6 +66,11 @@ export async function listMemories(userId) {
 export async function addMemory({ title, date, collection, file }) {
   let photo_path = null
   if (file) {
+    try {
+      await file.slice(0, 1).arrayBuffer() // fails if the phone cannot actually read this file
+    } catch {
+      throw new Error('Could not read this photo. Pick one saved on your phone, not a cloud-only one')
+    }
     const { data: userData } = await supabase.auth.getUser()
     const body = await shrink(file)
     if (body === file) {
