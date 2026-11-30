@@ -171,3 +171,35 @@ html { scroll-behavior: smooth; scroll-padding-top: 70px; }
   .login { padding: 50px 20px; }
   .lightbox { padding: 16px; }
 }
+
+/* ---- buttons ---- */
+.btn { line-height: 1.2; text-align: center; transition: background .2s, transform .1s; }
+.btn:active { transform: scale(.97); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.memory .link { display: inline-block; margin: 4px 0 0; padding: 6px 0; }
+@media (max-width: 640px) {
+  .cta-row .btn, .hero > .btn { display: block; width: 100%; }
+  .cta-row { gap: 10px; }
+  .add-form .row .btn { flex: 1; }
+  .page-head .btn { padding: 11px 20px; }
+  .owner-bar .link { padding: 8px 0; }
+}
+
+/* ---- landing ---- */
+.landing-hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: 90px 0 70px; }
+.landing-note { margin: 16px 0 0; }
+.collage { position: relative; height: 400px; }
+.polaroid { position: absolute; width: 44%; padding: 10px 10px 40px; background: var(--paper); border: 1px solid var(--line); box-shadow: 2px 10px 22px #33272030; }
+.polaroid .pic { aspect-ratio: 1; display: grid; place-items: center; }
+.polaroid .pic span { font-size: 2rem; color: #ffffff99; }
+.polaroid .cap { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 1.35rem 'Caveat', cursive; color: var(--ink); }
+.p1 { top: 2%; left: 0; transform: rotate(-5deg); }
+.p2 { top: 28%; right: 0; width: 40%; transform: rotate(4deg); }
+.collage .sticky { position: absolute; bottom: 4%; left: 10%; background: #F2D5CE; transform: rotate(-3deg); }
+.url-pill { position: absolute; bottom: 26%; right: 2%; padding: 8px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 99px; transform: rotate(2deg); box-shadow: 2px 8px 16px #33272020; }
+@media (max-width: 640px) {
+  .landing-hero { grid-template-columns: 1fr; gap: 34px; padding: 56px 0 30px; }
+  .collage { height: 330px; }
+  .collage .sticky { width: 180px; font-size: .95rem; }
+  .url-pill { bottom: 30%; font-size: .66rem; }
+}

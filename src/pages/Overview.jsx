@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Lock } from 'lucide-react'
 
-const likes = ['cherries', 'film cameras', 'old magazines', 'night walks', 'chocolate']
+const inside = ['photo memories', 'songs on repeat', 'your own story', 'private or link-only']
 
 export default function Overview() {
   return (
@@ -11,39 +10,48 @@ export default function Overview() {
         <Link to="/login" className="btn btn-small">log in</Link>
       </header>
       <main>
-        <section className="hero">
-          <p className="tag">its all about ashhhhh~</p>
-          <h1>my little<br /><i>universe.</i></h1>
-          <p className="lead">
-            A quiet place for my photos, memories and little thoughts.
-            No followers, no likes. Just mine.
-          </p>
-          <Link to="/login" className="btn">log in to see everything</Link>{' '}
-          <Link to="/signup" className="btn btn-ghost">make your own universe</Link>
-        </section>
+        <section className="hero landing-hero" id="home">
+          <div className="landing-copy">
+            <p className="tag">a little corner of the internet</p>
+            <h1>my little<br /><i>universe.</i></h1>
+            <p className="lead">
+              Make a page that feels like you: photos, songs and small thoughts in one place.
+              Share it with a single link. No followers, no likes.
+            </p>
+            <div className="cta-row">
+              <Link to="/signup" className="btn">make your universe</Link>
+              <Link to="/login" className="btn btn-ghost">log in</Link>
+            </div>
+            <p className="mono landing-note">free to make · takes a minute</p>
+          </div>
 
-        <section className="page">
-          <h2>about me</h2>
-          <p className="about-text">
-            Computer engineering student. Builder of odd little worlds. Cute on the outside,
-            dangerous with a laptop.
-          </p>
-          <div className="pills">
-            {likes.map((l) => <span key={l}>{l}</span>)}
+          <div className="collage" aria-hidden="true">
+            <span className="star" style={{ top: '4%', right: '30%', fontSize: '1.6rem' }}>✦</span>
+            <span className="star" style={{ bottom: '12%', left: '4%', fontSize: '1rem', animationDelay: '1.2s' }}>✧</span>
+            <div className="polaroid p1">
+              <div className="pic" style={{ background: 'linear-gradient(135deg,#EBCFC7,#C85B53)' }}><span>✦</span></div>
+              <span className="cap">summer '26 ♡</span>
+            </div>
+            <div className="polaroid p2">
+              <div className="pic" style={{ background: 'linear-gradient(160deg,#E8DCC6,#873B43)' }}><span>✧</span></div>
+              <span className="cap">night walks</span>
+            </div>
+            <div className="sticky">your corner,<br />your rules ✦</div>
+            <div className="url-pill mono">{window.location.host}/u/you</div>
           </div>
         </section>
 
         <section className="page">
-          <h2>inside my universe</h2>
-          <p>Memories, songs, sticky notes and more. Log in to see the full view.</p>
-          <div className="teaser">
-            {['#E3D8C8', '#EBCFC7', '#D8C7B0'].map((c) => (
-              <div key={c} className="teaser-card" style={{ background: c }} />
-            ))}
-            <Link to="/login" className="teaser-lock"><Lock size={18} /> log in to unlock</Link>
+          <h2>what goes in a universe</h2>
+          <div className="pills">
+            {inside.map((l) => <span key={l}>{l}</span>)}
+          </div>
+          <div className="cta-row">
+            <Link to="/signup" className="btn">make your universe</Link>
           </div>
         </section>
       </main>
+      <footer className="footer">my little universe ✦ everyone gets a corner</footer>
     </>
   )
 }
