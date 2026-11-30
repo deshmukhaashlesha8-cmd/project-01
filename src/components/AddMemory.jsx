@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const MAX_MB = 5
+const MAX_MB = 30 // photos are shrunk before upload, so big phone photos are fine
 
 export default function AddMemory({ onAdd, onCancel }) {
   const [title, setTitle] = useState('')
@@ -13,7 +13,8 @@ export default function AddMemory({ onAdd, onCancel }) {
   function handleFile(e) {
     const picked = e.target.files[0]
     if (!picked) return
-    if (!picked.type.startsWith('image/')) {
+    const looksLikeImage = picked.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(picked.name)
+    if (!looksLikeImage) {
       setError('Please pick an image file')
       e.target.value = ''
       return
@@ -44,7 +45,7 @@ export default function AddMemory({ onAdd, onCancel }) {
       })
     } catch (err) {
       console.error(err)
-      setError('Could not save. Please try again')
+      setError(err?.message ? 'Could not save: ' + err.message : 'Could not save. Please try again')
       setBusy(false)
     }
   }

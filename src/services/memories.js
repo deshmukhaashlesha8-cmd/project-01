@@ -1,25 +1,43 @@
 import { supabase } from './supabase'
 
-// shrink photos in the browser so storage lasts longer
-function shrink(file, max = 1600) {
-  return new Promise((resolve) => {
+// shrink photos in the browser so big phone photos upload fast
+async function decode(file) {
+  if (window.createImageBitmap) {
+    try {
+      return await createImageBitmap(file)
+    } catch {
+      /* fall back to <img> below */
+    }
+  }
+  return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file)
     const img = new Image()
     img.onload = () => {
       URL.revokeObjectURL(url)
-      const k = Math.min(1, max / Math.max(img.width, img.height))
-      const c = document.createElement('canvas')
-      c.width = Math.round(img.width * k)
-      c.height = Math.round(img.height * k)
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
-      c.toBlob((b) => resolve(b || file), 'image/jpeg', 0.82)
+      resolve(img)
     }
     img.onerror = () => {
       URL.revokeObjectURL(url)
-      resolve(file)
+      reject(new Error('decode failed'))
     }
     img.src = url
   })
+}
+
+async function shrink(file, max = 1600) {
+  try {
+    const img = await decode(file)
+    const k = Math.min(1, max / Math.max(img.width, img.height))
+    const c = document.createElement('canvas')
+    c.width = Math.round(img.width * k)
+    c.height = Math.round(img.height * k)
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
+    if (img.close) img.close()
+    const blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.82))
+    return blob || file
+  } catch {
+    return file
+  }
 }
 
 // only the memories of ONE universe (the owner's user id)
@@ -50,6 +68,14 @@ export async function addMemory({ title, date, collection, file }) {
   if (file) {
     const { data: userData } = await supabase.auth.getUser()
     const body = await shrink(file)
+    if (body === file) {
+      if (/heic|heif/i.test(file.type + file.name)) {
+        throw new Error('HEIC photos are not supported here. Pick a JPEG, or set your camera to "Most Compatible"')
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        throw new Error('This photo could not be processed. Try a smaller one')
+      }
+    }
     const ext = body === file
       ? file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg'
       : 'jpg'
