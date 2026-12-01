@@ -1,4 +1,4 @@
-export default function Home({ profile }) {
+export default function Home({ profile, avatar }) {
   const words = profile.universe_name.split(' ')
   const last = words.pop()
   return (
@@ -7,6 +7,7 @@ export default function Home({ profile }) {
       <span className="star" style={{ top: 230, right: '12%', fontSize: '1rem', animationDelay: '1.2s' }}>✧</span>
       <span className="star" style={{ bottom: 70, left: '46%', fontSize: '1.3rem', animationDelay: '2.2s' }}>★</span>
       <div className="sticky hs">hello, i'm @{profile.username} ♡<br />welcome in ✦</div>
+      {avatar && <img className="avatar" src={avatar} alt={`${profile.username}'s profile`} />}
       <p className="tag">{profile.tagline || `@${profile.username}`}</p>
       <h1>
         {words.length > 0 && <>{words.join(' ')}<br /></>}

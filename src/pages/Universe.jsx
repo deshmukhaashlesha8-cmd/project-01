@@ -7,6 +7,8 @@ import About from './About'
 import OnRepeat from '../components/OnRepeat'
 import Board from '../components/Board'
 import ThemePicker from '../components/ThemePicker'
+import AvatarPicker from '../components/AvatarPicker'
+import { avatarUrl } from '../services/avatar'
 import ReportButton from '../components/ReportButton'
 import { PALETTES } from '../theme'
 import VisibilityPicker from '../components/VisibilityPicker'
@@ -20,6 +22,14 @@ export default function Universe() {
   const [profile, setProfile] = useState(null)
   const [state, setState] = useState('loading') // loading | ready | missing | error
   const userId = session?.user?.id
+  const [avatarSrc, setAvatarSrc] = useState(null)
+  const avatarPath = profile?.avatar_path
+
+  useEffect(() => {
+    let alive = true
+    avatarUrl(avatarPath).then((u) => alive && setAvatarSrc(u))
+    return () => { alive = false }
+  }, [avatarPath])
 
   useEffect(() => {
     if (authLoading) return
@@ -76,6 +86,7 @@ export default function Universe() {
               profile={profile}
               onChange={(visibility) => setProfile({ ...profile, visibility })}
             />
+            <AvatarPicker profile={profile} src={avatarSrc} onChange={(avatar_path) => setProfile({ ...profile, avatar_path })} />
             <ThemePicker profile={profile} onChange={(theme) => setProfile({ ...profile, theme })} />
             <EditProfile
               profile={profile}
@@ -83,7 +94,7 @@ export default function Universe() {
             />
           </div>
         )}
-        <Home profile={profile} />
+        <Home profile={profile} avatar={avatarSrc} />
         <Board userId={profile.id} isOwner={isOwner} />
         <Memories userId={profile.id} isOwner={isOwner} />
         <OnRepeat userId={profile.id} isOwner={isOwner} />
