@@ -6,6 +6,9 @@ import Memories from './Memories'
 import About from './About'
 import OnRepeat from '../components/OnRepeat'
 import Board from '../components/Board'
+import ThemePicker from '../components/ThemePicker'
+import ReportButton from '../components/ReportButton'
+import { PALETTES } from '../theme'
 import VisibilityPicker from '../components/VisibilityPicker'
 import EditProfile from '../components/EditProfile'
 import useSession from '../hooks/useSession'
@@ -37,6 +40,18 @@ export default function Universe() {
     }
   }, [username, authLoading, userId])
 
+  useEffect(() => {
+    if (!profile) return
+    const p = PALETTES[profile.theme] || PALETTES.cherry
+    const s = document.documentElement.style
+    s.setProperty('--wine', p[0])
+    s.setProperty('--pop', p[1])
+    return () => {
+      s.removeProperty('--wine')
+      s.removeProperty('--pop')
+    }
+  }, [profile])
+
   if (authLoading || state === 'loading') return <p className="center">loading…</p>
   if (state === 'error') return <p className="center">Could not load this universe. Please refresh.</p>
   if (state === 'missing') {
@@ -61,6 +76,7 @@ export default function Universe() {
               profile={profile}
               onChange={(visibility) => setProfile({ ...profile, visibility })}
             />
+            <ThemePicker profile={profile} onChange={(theme) => setProfile({ ...profile, theme })} />
             <EditProfile
               profile={profile}
               onSaved={(patch) => setProfile({ ...profile, ...patch })}
@@ -78,6 +94,7 @@ export default function Universe() {
             <Link to="/signup" className="btn">make your universe</Link>
           </section>
         )}
+        {!isOwner && <ReportButton universeId={profile.id} signedIn={!!session} />}
       </main>
       <footer className="footer">made with my little universe ✦ everyone gets a corner</footer>
     </>

@@ -223,3 +223,27 @@ html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 .tray-n { all: unset; cursor: pointer; padding: 8px 16px; border-radius: 99px; color: #332720; font-size: .85rem; border: 1px solid #33272022; }
 .tray-s:focus-visible, .tray-n:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
 @media (max-width: 640px) { .board-canvas { height: 380px; } .bi.sticker span { font-size: 3rem; } .bi.note { width: 130px; } }
+
+/* ---- round 2: photo cutouts, themes, report, discover ---- */
+.bi.photo { filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 6px #33272040); }
+.ph { display: block; width: 120px; height: 120px; object-fit: cover; pointer-events: none; }
+.ph.round { border-radius: 18px; }
+.ph.circle { border-radius: 50%; }
+.ph.arch { height: 150px; border-radius: 60px 60px 10px 10px; }
+.ph.star { width: 140px; height: 140px; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.tray-p { all: unset; cursor: pointer; width: 46px; height: 46px; border-radius: 12px; overflow: hidden; border: 2px solid var(--line); }
+.tray-p img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tray-p:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.swatches { display: flex; gap: 10px; margin: 4px 0; }
+.sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+.sw.on { outline: 2px solid var(--ink); outline-offset: 2px; }
+.report-bar { padding: 0 0 50px; text-align: center; }
+.report-bar .add-form { margin: 0 auto; text-align: left; }
+.report-bar .link { margin-left: 0; color: var(--soft); }
+.add-form select, .add-form textarea { font: inherit; padding: 11px 14px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; width: 100%; }
+.head-actions { display: flex; align-items: center; gap: 18px; }
+.disc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; }
+.disc-card { display: block; padding: 22px; border-radius: 18px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.disc-card h3 { font-size: 1.3rem; font-style: italic; margin-bottom: 2px; }
+.disc-card p { margin: 10px 0 0; color: var(--soft); font-size: .95rem; }
+.disc-card:hover { border-color: var(--wine); }

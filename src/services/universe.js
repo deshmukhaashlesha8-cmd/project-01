@@ -34,3 +34,19 @@ export async function updateProfile(userId, { universe_name, tagline, about }) {
     .eq('id', userId)
   if (error) throw error
 }
+
+export async function updateTheme(userId, theme) {
+  const { error } = await supabase.from('profiles').update({ theme }).eq('id', userId)
+  if (error) throw error
+}
+
+export async function listPublicUniverses() {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('username, universe_name, tagline, theme')
+    .eq('visibility', 'public')
+    .order('created_at', { ascending: false })
+    .limit(60)
+  if (error) throw error
+  return data
+}

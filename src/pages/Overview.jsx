@@ -7,7 +7,10 @@ export default function Overview() {
     <>
       <header className="header">
         <span className="logo">p-01</span>
-        <Link to="/login" className="btn btn-small">log in</Link>
+        <div className="head-actions">
+          <Link to="/discover" className="link">discover</Link>
+          <Link to="/login" className="btn btn-small">log in</Link>
+        </div>
       </header>
       <main>
         <section className="hero landing-hero" id="home">
