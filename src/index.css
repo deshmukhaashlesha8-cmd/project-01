@@ -338,3 +338,8 @@ label.btn { cursor: pointer; }
 :root[data-surface="white"] { --bg: #ffffff; --paper: #FBF8F3; --ink: #332720; --soft: #7a6a5d; --line: #EDE4D8; }
 :root[data-surface="white"] .auth-card { box-shadow: 0 18px 50px #3327200f; }
 :root[data-surface="white"] body { background: #fff; }
+
+/* ---- landing: white top, cream band below ---- */
+.cream-band { --bg: #F4EDE1; --paper: #FBF7EF; --ink: #332720; --soft: #7a6a5d; --line: #E3D8C8; background: var(--bg); color: var(--ink); }
+.band-inner { max-width: 1100px; margin: 0 auto; padding: 0 5vw; }
+.cream-band .page { padding: 80px 0 40px; }

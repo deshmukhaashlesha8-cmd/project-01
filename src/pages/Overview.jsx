@@ -44,7 +44,10 @@ export default function Overview() {
             <div className="url-pill mono">{window.location.host}/u/you</div>
           </div>
         </section>
+      </main>
 
+      <div className="cream-band">
+        <div className="band-inner">
         <section className="page">
           <h2>what goes in a universe</h2>
           <div className="pills">
@@ -54,8 +57,9 @@ export default function Overview() {
             <Link to="/signup" className="btn">make your universe</Link>
           </div>
         </section>
-      </main>
-      <footer className="footer">my little universe ✦ everyone gets a corner · <Link to="/privacy">privacy</Link></footer>
+        </div>
+        <footer className="footer">my little universe ✦ everyone gets a corner · <Link to="/privacy">privacy</Link></footer>
+      </div>
     </>
   )
 }
