@@ -361,3 +361,21 @@ label.btn { cursor: pointer; }
 .topbar-nav a.btn { background: #332720; color: #F4EDE1; }
 .topbar-nav a.btn:hover { background: #873B43; color: #fff; }
 @media (max-width: 640px) { .topbar { padding-left: 16px; } .topbar-nav { gap: 14px; } .tb-discover { display: none; } }
+:root {
+  --bg: #F4EDE1;
+  --paper: #FBF7EF;
+  --ink: #332720;
+  --soft: #7a6a5d;
+  --line: #E3D8C8;
+  --wine: #873B43;
+  --pop: #C85B53;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #241a15;
+    --paper: #2e231d;
+    --ink: #F4EDE1;
+    --soft: #C8B99F;
+    --line: #4a3a30;
+  }
+}
