@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Logo from '../components/Logo'
 
 const inside = ['photo memories', 'songs on repeat', 'your own story', 'private or link-only']
 
@@ -6,7 +7,7 @@ export default function Overview() {
   return (
     <>
       <header className="header">
-        <span className="logo">p-01</span>
+        <span className="logo"><Logo size={26} />p-01</span>
         <div className="head-actions">
           <Link to="/discover" className="link">discover</Link>
           <Link to="/login" className="btn btn-small">log in</Link>

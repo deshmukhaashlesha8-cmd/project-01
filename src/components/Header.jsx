@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../services/supabase'
+import Logo from './Logo'
 
 export default function Header({ isOwner, signedIn }) {
   const navigate = useNavigate()
@@ -11,7 +12,7 @@ export default function Header({ isOwner, signedIn }) {
 
   return (
     <header className="header">
-      <Link to="/" className="logo">p-01</Link>
+      <Link to="/" className="logo"><Logo size={26} />p-01</Link>
       <nav>
         <a href="#home">home</a>
         <a href="#memories">memories</a>

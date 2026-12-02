@@ -4,12 +4,15 @@ import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Discover from './pages/Discover'
 import Privacy from './pages/Privacy'
+import Splash from './components/Splash'
 import Universe from './pages/Universe'
 import MyUniverse from './pages/MyUniverse'
 import ProtectedRoute from './components/ProtectedRoute'
 
 export default function App() {
   return (
+    <>
+    <Splash />
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Overview />} />
@@ -28,5 +31,6 @@ export default function App() {
         />
       </Routes>
     </BrowserRouter>
+    </>
   )
 }
