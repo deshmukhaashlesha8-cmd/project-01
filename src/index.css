@@ -351,13 +351,16 @@ label.btn { cursor: pointer; }
 /* ---- landing top bar in cream ---- */
 .header.cream { --bg: #F4EDE1; --ink: #332720; --soft: #7a6a5d; --line: #E3D8C8; background: var(--bg); }
 
-/* ---- landing floating top bar ---- */
+/* ---- landing floating top bar (brown, light text) ---- */
 .topbar-wrap { position: sticky; top: 0; z-index: 20; padding: 14px 5vw 0; pointer-events: none; }
-.topbar { pointer-events: auto; max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 8px 8px 20px; background: rgba(var(--t-bg-rgb), .93); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--t-line); border-radius: 99px; box-shadow: 0 8px 28px #0000001a; }
-.topbar .logo { color: var(--t-ink); }
+.topbar { pointer-events: auto; max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 8px 8px 20px; background: rgba(36, 26, 21, .95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid #4a3a30; border-radius: 99px; box-shadow: 0 8px 28px #0000001a; }
+.topbar .logo { color: #F4EDE1; }
+.topbar .lm-star { fill: #E0A39A; }
+.topbar .lm-ring { stroke: #E0A39A; }
+.topbar .lm-orbit { stroke: #C85B53; }
 .topbar-nav { display: flex; align-items: center; gap: 20px; }
-.topbar-nav a { color: var(--t-soft); text-decoration: none; font-size: .92rem; }
-.topbar-nav a:hover { color: var(--t-ink); }
-.topbar-nav a.btn { background: var(--t-ink); color: var(--t-bg); }
-.topbar-nav a.btn:hover { background: #873B43; color: #fff; }
+.topbar-nav a { color: #C8B99F; text-decoration: none; font-size: .92rem; }
+.topbar-nav a:hover { color: #ffffff; }
+.topbar-nav a.btn { background: #F4EDE1; color: #241a15; }
+.topbar-nav a.btn:hover { background: #ffffff; color: #241a15; }
 @media (max-width: 640px) { .topbar { padding-left: 16px; } .topbar-nav { gap: 14px; } .tb-discover { display: none; } }
