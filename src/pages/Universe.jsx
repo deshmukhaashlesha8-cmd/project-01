@@ -107,7 +107,7 @@ export default function Universe() {
         )}
         {!isOwner && <ReportButton universeId={profile.id} signedIn={!!session} />}
       </main>
-      <footer className="footer">made with my little universe ✦ everyone gets a corner</footer>
+      <footer className="footer">made with my little universe ✦ everyone gets a corner · <Link to="/privacy">privacy</Link></footer>
     </>
   )
 }

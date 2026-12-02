@@ -3,6 +3,7 @@ import Overview from './pages/Overview'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Discover from './pages/Discover'
+import Privacy from './pages/Privacy'
 import Universe from './pages/Universe'
 import MyUniverse from './pages/MyUniverse'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/discover" element={<Discover />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="/u/:username" element={<Universe />} />
         <Route
           path="/app"

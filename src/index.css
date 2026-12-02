@@ -254,3 +254,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 .avatar.empty { display: grid; place-items: center; background: var(--bg); color: var(--soft); border: 2px dashed var(--line); box-shadow: none; }
 .avatar-row { display: flex; align-items: center; gap: 14px; margin: 4px 0; }
 label.btn { cursor: pointer; }
+
+/* ---- legal & footer links ---- */
+.legal h3 { font-size: 1.25rem; font-style: italic; margin: 30px 0 6px; }
+.legal p { max-width: 640px; }
+.legal a { color: var(--wine); }
+.footer a { color: var(--wine); }
+.hero .cta-row { margin-top: 0; }

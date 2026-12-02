@@ -54,7 +54,7 @@ export default function Overview() {
           </div>
         </section>
       </main>
-      <footer className="footer">my little universe ✦ everyone gets a corner</footer>
+      <footer className="footer">my little universe ✦ everyone gets a corner · <Link to="/privacy">privacy</Link></footer>
     </>
   )
 }

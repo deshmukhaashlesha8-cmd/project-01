@@ -1,3 +1,5 @@
+import ShareButton from '../components/ShareButton'
+
 export default function Home({ profile, avatar }) {
   const words = profile.universe_name.split(' ')
   const last = words.pop()
@@ -17,7 +19,10 @@ export default function Home({ profile, avatar }) {
         A quiet place for photos, memories and little thoughts.
         No followers, no likes.
       </p>
-      <a href="#memories" className="btn">see memories</a>
+      <div className="cta-row">
+        <a href="#memories" className="btn">see memories</a>
+        <ShareButton profile={profile} />
+      </div>
     </section>
   )
 }

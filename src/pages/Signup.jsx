@@ -63,6 +63,7 @@ export default function Signup() {
         {message && <p className={done ? 'note' : 'error'}>{message}</p>}
         <button className="btn" type="submit" disabled={busy}>{busy ? 'creating…' : 'create my universe'}</button>
       </form>
+      <p className="note">By signing up you agree to the <Link to="/privacy">privacy &amp; rules</Link>.</p>
       <p>Already have one? <Link to="/login">log in</Link></p>
     </main>
   )
