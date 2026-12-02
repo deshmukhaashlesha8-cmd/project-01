@@ -351,3 +351,13 @@ label.btn { cursor: pointer; }
   --line: #E3D8C8;
   background: var(--bg);
 }
+
+/* ---- landing floating top bar ---- */
+.topbar-wrap { position: sticky; top: 0; z-index: 20; padding: 14px 5vw 0; pointer-events: none; }
+.topbar { pointer-events: auto; max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 8px 8px 20px; background: rgba(244, 237, 225, .93); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid #E3D8C8; border-radius: 99px; box-shadow: 0 8px 28px #3327200f; }
+.topbar-nav { display: flex; align-items: center; gap: 20px; }
+.topbar-nav a { color: #7a6a5d; text-decoration: none; font-size: .92rem; }
+.topbar-nav a:hover { color: #332720; }
+.topbar-nav a.btn { background: #332720; color: #F4EDE1; }
+.topbar-nav a.btn:hover { background: #873B43; color: #fff; }
+@media (max-width: 640px) { .topbar { padding-left: 16px; } .topbar-nav { gap: 14px; } .tb-discover { display: none; } }
