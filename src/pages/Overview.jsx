@@ -8,7 +8,7 @@ export default function Overview() {
     <>
       <header
   className="header"
-  style={{ '--bg': '#F4EDE1', background: '#F4EDE1', borderBottom: '1px solid #E3D8C8' }}
+  style={{ '--line': '#F4EDE1', background: '#F4EDE1', borderBottom: '1px solid #E3D8C8' }}
 >
         <span className="logo"><Logo size={26} />p-01</span>
         <div className="topbar-wrap">
