@@ -7,6 +7,7 @@ import Privacy from './pages/Privacy'
 import Forgot from './pages/Forgot'
 import Reset from './pages/Reset'
 import Splash from './components/Splash'
+import RouteSurface from './components/RouteSurface'
 import Universe from './pages/Universe'
 import MyUniverse from './pages/MyUniverse'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -16,6 +17,7 @@ export default function App() {
     <>
     <Splash />
     <BrowserRouter>
+      <RouteSurface />
       <Routes>
         <Route path="/" element={<Overview />} />
         <Route path="/login" element={<Login />} />
