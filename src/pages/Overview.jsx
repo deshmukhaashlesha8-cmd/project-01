@@ -11,9 +11,15 @@ export default function Overview() {
   style={{ '--bg': '#F4EDE1', background: '#F4EDE1', borderBottom: '1px solid #E3D8C8' }}
 >
         <span className="logo"><Logo size={26} />p-01</span>
-        <div className="head-actions">
-          <Link to="/discover" className="link">discover</Link>
-          <Link to="/login" className="btn btn-small">log in</Link>
+        <div className="topbar-wrap">
+          <header className="topbar">
+            <span className="logo"><Logo size={26} />p-01</span>
+            <nav className="topbar-nav">
+              <Link to="/discover" className="tb-discover">discover</Link>
+              <Link to="/login">log in</Link>
+              <Link to="/signup" className="btn btn-small">make yours</Link>
+            </nav>
+          </header>
         </div>
       </header>
       <main>
