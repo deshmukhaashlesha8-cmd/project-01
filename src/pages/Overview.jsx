@@ -6,7 +6,7 @@ const inside = ['photo memories', 'songs on repeat', 'your own story', 'private 
 export default function Overview() {
   return (
     <>
-      <header className="header">
+      <header className="header cream">
         <span className="logo"><Logo size={26} />p-01</span>
         <div className="head-actions">
           <Link to="/discover" className="link">discover</Link>
