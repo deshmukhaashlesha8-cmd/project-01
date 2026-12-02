@@ -4,6 +4,8 @@ import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Discover from './pages/Discover'
 import Privacy from './pages/Privacy'
+import Forgot from './pages/Forgot'
+import Reset from './pages/Reset'
 import Splash from './components/Splash'
 import Universe from './pages/Universe'
 import MyUniverse from './pages/MyUniverse'
@@ -20,6 +22,8 @@ export default function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/discover" element={<Discover />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/forgot" element={<Forgot />} />
+        <Route path="/reset" element={<Reset />} />
         <Route path="/u/:username" element={<Universe />} />
         <Route
           path="/app"

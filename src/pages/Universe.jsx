@@ -23,6 +23,14 @@ export default function Universe() {
   const [state, setState] = useState('loading') // loading | ready | missing | error
   const userId = session?.user?.id
   const [avatarSrc, setAvatarSrc] = useState(null)
+  const [panel, setPanel] = useState(false)
+
+  useEffect(() => {
+    if (!panel) return
+    const h = (e) => { if (e.key === 'Escape') setPanel(false) }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [panel])
   const avatarPath = profile?.avatar_path
 
   useEffect(() => {
@@ -81,7 +89,11 @@ export default function Universe() {
       <Header isOwner={isOwner} signedIn={!!session} />
       <main>
         {isOwner && (
-          <div className="owner-bar">
+          <>
+            <button className="fab" onClick={() => setPanel(true)}>✎ customize</button>
+            <div className={panel ? 'drawer-back show' : 'drawer-back'} onClick={() => setPanel(false)} />
+            <aside className={panel ? 'drawer open' : 'drawer'} inert={!panel}>
+              <div className="drawer-head"><h3>customize</h3><button className="link" onClick={() => setPanel(false)}>close ✕</button></div>
             <VisibilityPicker
               profile={profile}
               onChange={(visibility) => setProfile({ ...profile, visibility })}
@@ -92,7 +104,8 @@ export default function Universe() {
               profile={profile}
               onSaved={(patch) => setProfile({ ...profile, ...patch })}
             />
-          </div>
+            </aside>
+          </>
         )}
         <Home profile={profile} avatar={avatarSrc} />
         <Board userId={profile.id} isOwner={isOwner} />
