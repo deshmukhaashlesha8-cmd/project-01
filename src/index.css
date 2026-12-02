@@ -6,14 +6,16 @@
   --line: #E3D8C8;
   --wine: #873B43;
   --pop: #C85B53;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
+@media (min-width: 900px) {
   :root {
     --bg: #241a15;
     --paper: #2e231d;
     --ink: #F4EDE1;
     --soft: #C8B99F;
     --line: #4a3a30;
+    color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
@@ -335,7 +337,7 @@ label.btn { cursor: pointer; }
 @media (max-width: 640px) { .drawer { width: 100vw; } .auth-card { padding: 32px 22px 26px; } }
 
 /* ---- white surface before login ---- */
-:root[data-surface="white"] { --bg: #ffffff; --paper: #FBF8F3; --ink: #332720; --soft: #7a6a5d; --line: #EDE4D8; }
+:root[data-surface="white"] { --bg: #ffffff; --paper: #FBF8F3; --ink: #332720; --soft: #7a6a5d; --line: #EDE4D8; color-scheme: light; }
 :root[data-surface="white"] .auth-card { box-shadow: 0 18px 50px #3327200f; }
 :root[data-surface="white"] body { background: #fff; }
 
@@ -343,14 +345,9 @@ label.btn { cursor: pointer; }
 .cream-band { --bg: #F4EDE1; --paper: #FBF7EF; --ink: #332720; --soft: #7a6a5d; --line: #E3D8C8; background: var(--bg); color: var(--ink); }
 .band-inner { max-width: 1100px; margin: 0 auto; padding: 0 5vw; }
 .cream-band .page { padding: 80px 0 40px; }
+
 /* ---- landing top bar in cream ---- */
-.header.cream {
-  --bg: #F4EDE1;
-  --ink: #332720;
-  --soft: #7a6a5d;
-  --line: #E3D8C8;
-  background: var(--bg);
-}
+.header.cream { --bg: #F4EDE1; --ink: #332720; --soft: #7a6a5d; --line: #E3D8C8; background: var(--bg); }
 
 /* ---- landing floating top bar ---- */
 .topbar-wrap { position: sticky; top: 0; z-index: 20; padding: 14px 5vw 0; pointer-events: none; }
@@ -361,21 +358,3 @@ label.btn { cursor: pointer; }
 .topbar-nav a.btn { background: #332720; color: #F4EDE1; }
 .topbar-nav a.btn:hover { background: #873B43; color: #fff; }
 @media (max-width: 640px) { .topbar { padding-left: 16px; } .topbar-nav { gap: 14px; } .tb-discover { display: none; } }
-:root {
-  --bg: #F4EDE1;
-  --paper: #FBF7EF;
-  --ink: #332720;
-  --soft: #7a6a5d;
-  --line: #E3D8C8;
-  --wine: #873B43;
-  --pop: #C85B53;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #241a15;
-    --paper: #2e231d;
-    --ink: #F4EDE1;
-    --soft: #C8B99F;
-    --line: #4a3a30;
-  }
-}
