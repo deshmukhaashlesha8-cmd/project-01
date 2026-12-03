@@ -138,7 +138,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 
 /* ---- on repeat ---- */
 .player { display: flex; gap: 34px; align-items: center; flex-wrap: wrap; margin-bottom: 30px; }
-.tape { all: unset; cursor: pointer; width: min(300px, 80vw); flex: none; }
+.tape { width: min(300px, 80vw); flex: none; }
 .tape:focus-visible { outline: 2px solid var(--wine); outline-offset: 6px; border-radius: 12px; }
 .tape svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 12px #33272030); }
 .reel { transform-box: fill-box; transform-origin: center; }
@@ -389,3 +389,8 @@ label.btn { cursor: pointer; }
 html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease, stroke .35s ease !important; }
 @media (max-width: 640px) { .topbar-nav { gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { html.theme-anim *, .mt-knob { transition: none !important; } }
+
+/* ---- on repeat: add-song form (as in the demo) ---- */
+.sgform { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; max-width: 780px; }
+.sgform input { font: inherit; padding: 11px 14px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; width: 100%; margin: 0; }
+.sg-error { grid-column: 1 / -1; }
