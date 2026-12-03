@@ -108,7 +108,7 @@ export default function Universe() {
           </>
         )}
         <Home profile={profile} avatar={avatarSrc} />
-        <Board userId={profile.id} isOwner={isOwner} />
+        <Board userId={profile.id} isOwner={isOwner} maxItems={profile.max_board_items || 40} />
         <Memories userId={profile.id} isOwner={isOwner} />
         <OnRepeat userId={profile.id} isOwner={isOwner} />
         <About profile={profile} isOwner={isOwner} />

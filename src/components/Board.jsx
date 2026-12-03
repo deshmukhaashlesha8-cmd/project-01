@@ -5,10 +5,9 @@ import { Sticker, STICKER_SETS, TABS } from './Stickers'
 
 const NOTE_COLORS = ['#F2D5CE', '#E8DCC6', '#EBC1B8', '#D9E4D0']
 const SHAPES = ['round', 'circle', 'arch', 'star']
-const MAX_ITEMS = 40
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n))
 
-export default function Board({ userId, isOwner }) {
+export default function Board({ userId, isOwner, maxItems = 40 }) {
   const [items, setItems] = useState([])
   const [photos, setPhotos] = useState([])
   const [loading, setLoading] = useState(true)
@@ -30,7 +29,7 @@ export default function Board({ userId, isOwner }) {
   }, [userId, isOwner])
 
   async function add(kind, content, color, url) {
-    if (items.length >= MAX_ITEMS) { setError('Your board is full. Remove something first'); return }
+    if (items.length >= maxItems) { setError('Your board is full. Remove something first'); return }
     setError('')
     try {
       const saved = await addItem({
