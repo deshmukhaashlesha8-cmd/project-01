@@ -394,3 +394,17 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transit
 .sgform { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; max-width: 780px; }
 .sgform input { font: inherit; padding: 11px 14px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; width: 100%; margin: 0; }
 .sg-error { grid-column: 1 / -1; }
+
+/* ---- templates ---- */
+.tpl-dialog { border: 0; border-radius: 22px; background: var(--paper); color: var(--ink); width: min(880px, 94vw); max-height: 90vh; padding: 24px; box-shadow: 0 20px 60px #33272055; }
+.tpl-dialog::backdrop { background: #33272088; }
+.tpl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.tpl-head h3 { font-size: 1.6rem; font-style: italic; }
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
+.tpl-card { border: 1px solid var(--line); border-radius: 18px; padding: 12px; display: grid; gap: 8px; background: var(--bg); align-content: start; }
+.tpl-prev { position: relative; height: 190px; border-radius: 12px; overflow: hidden; background: var(--paper); border: 1px dashed var(--line); }
+.tpl-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tpl-badge { font: .7rem 'Space Mono', monospace; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--soft); }
+.tpl-badge.paid { background: var(--wine); color: #fff; border-color: var(--wine); }
+.tpl-card p { margin: 0; font-size: .9rem; color: var(--soft); }
+.tpl-card .btn { justify-self: start; }

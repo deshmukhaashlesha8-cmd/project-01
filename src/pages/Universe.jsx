@@ -8,6 +8,7 @@ import OnRepeat from '../components/OnRepeat'
 import Board from '../components/Board'
 import ThemePicker from '../components/ThemePicker'
 import AvatarPicker from '../components/AvatarPicker'
+import TemplateGallery from '../components/TemplateGallery'
 import { avatarUrl } from '../services/avatar'
 import ReportButton from '../components/ReportButton'
 import { PALETTES } from '../theme'
@@ -24,6 +25,8 @@ export default function Universe() {
   const userId = session?.user?.id
   const [avatarSrc, setAvatarSrc] = useState(null)
   const [panel, setPanel] = useState(false)
+  const [tplOpen, setTplOpen] = useState(false)
+  const [boardKey, setBoardKey] = useState(0)
 
   useEffect(() => {
     if (!panel) return
@@ -94,6 +97,11 @@ export default function Universe() {
             <div className={panel ? 'drawer-back show' : 'drawer-back'} onClick={() => setPanel(false)} />
             <aside className={panel ? 'drawer open' : 'drawer'} inert={!panel}>
               <div className="drawer-head"><h3>customize</h3><button className="link" onClick={() => setPanel(false)}>close ✕</button></div>
+              <div className="vis-bar">
+                <span className="mono">templates</span>
+                <p className="note">Birthday, anniversary, best friend and more.</p>
+                <button className="btn btn-ghost btn-small" onClick={() => { setPanel(false); setTplOpen(true) }}>browse templates</button>
+              </div>
             <VisibilityPicker
               profile={profile}
               onChange={(visibility) => setProfile({ ...profile, visibility })}
@@ -105,10 +113,16 @@ export default function Universe() {
               onSaved={(patch) => setProfile({ ...profile, ...patch })}
             />
             </aside>
+            <TemplateGallery
+              open={tplOpen}
+              onClose={() => setTplOpen(false)}
+              profile={profile}
+              onApplied={(p) => { setProfile({ ...profile, ...p }); setBoardKey((k) => k + 1) }}
+            />
           </>
         )}
         <Home profile={profile} avatar={avatarSrc} />
-        <Board userId={profile.id} isOwner={isOwner} maxItems={profile.max_board_items || 40} />
+        <Board key={boardKey} userId={profile.id} isOwner={isOwner} maxItems={profile.max_board_items || 40} />
         <Memories userId={profile.id} isOwner={isOwner} />
         <OnRepeat userId={profile.id} isOwner={isOwner} />
         <About profile={profile} isOwner={isOwner} />
