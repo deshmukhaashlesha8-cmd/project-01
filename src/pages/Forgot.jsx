@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../services/supabase'
 import Logo from '../components/Logo'
+import ThemeToggle from '../components/ThemeToggle'
 
 export default function Forgot() {
   const [email, setEmail] = useState('')
@@ -28,6 +29,7 @@ export default function Forgot() {
 
   return (
     <main className="auth">
+      <div className="auth-mode"><ThemeToggle /></div>
       <span className="star" style={{ top: '14%', left: '12%', fontSize: '1.6rem' }}>✦</span>
       <div className="auth-card">
         <Link to="/" className="logo auth-logo"><Logo size={34} />p-01</Link>

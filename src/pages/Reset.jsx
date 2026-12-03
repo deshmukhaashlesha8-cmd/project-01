@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../services/supabase'
 import useSession from '../hooks/useSession'
 import Logo from '../components/Logo'
+import ThemeToggle from '../components/ThemeToggle'
 
 export default function Reset() {
   const { session, loading } = useSession()
@@ -30,6 +31,7 @@ export default function Reset() {
 
   return (
     <main className="auth">
+      <div className="auth-mode"><ThemeToggle /></div>
       <div className="auth-card">
         <Link to="/" className="logo auth-logo"><Logo size={34} />p-01</Link>
         <h1>new password</h1>

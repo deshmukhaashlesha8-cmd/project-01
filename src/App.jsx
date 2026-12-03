@@ -1,3 +1,4 @@
+import './lib/themeMode'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Overview from './pages/Overview'
 import Login from './pages/Login'

@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../services/supabase'
 import Logo from './Logo'
+import ThemeToggle from './ThemeToggle'
 
 export default function Header({ isOwner, signedIn }) {
   const navigate = useNavigate()
@@ -18,6 +19,7 @@ export default function Header({ isOwner, signedIn }) {
         <a href="#memories">memories</a>
         <a href="#repeat">on repeat</a>
         <a href="#about">about</a>
+        <ThemeToggle />
         {signedIn ? (
           <>
             {!isOwner && <Link to="/app" className="link">my universe</Link>}

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../services/supabase'
 import { usernameTaken } from '../services/universe'
 import Logo from '../components/Logo'
+import ThemeToggle from '../components/ThemeToggle'
 
 export default function Signup() {
   const [username, setUsername] = useState('')
@@ -53,6 +54,7 @@ export default function Signup() {
 
   return (
     <main className="auth">
+      <div className="auth-mode"><ThemeToggle /></div>
       <span className="star" style={{ top: '12%', right: '14%', fontSize: '1.6rem' }}>✦</span>
       <span className="star" style={{ bottom: '14%', left: '10%', fontSize: '1.2rem', animationDelay: '1.2s' }}>✧</span>
       <div className="auth-card">

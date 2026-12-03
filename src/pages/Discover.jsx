@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { listPublicUniverses } from '../services/universe'
 import { PALETTES } from '../theme'
+import ThemeToggle from '../components/ThemeToggle'
 
 export default function Discover() {
   const [list, setList] = useState(null)
@@ -16,6 +17,7 @@ export default function Discover() {
       <header className="header">
         <Link to="/" className="logo">p-01</Link>
         <div className="head-actions">
+          <ThemeToggle />
           <Link to="/login" className="link">log in</Link>
           <Link to="/signup" className="btn btn-small">make yours</Link>
         </div>

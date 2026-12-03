@@ -1,27 +1,23 @@
 import { Link } from 'react-router-dom'
 import Logo from '../components/Logo'
+import ThemeToggle from '../components/ThemeToggle'
 
 const inside = ['photo memories', 'songs on repeat', 'your own story', 'private or link-only']
 
 export default function Overview() {
   return (
     <>
-      <header
-  className="header"
-  style={{ '--line': '#F4EDE1', background: '#F4EDE1', borderBottom: '1px solid #E3D8C8' }}
->
-        <span className="logo"><Logo size={26} />p-01</span>
-        <div className="topbar-wrap">
-          <header className="topbar">
-            <span className="logo"><Logo size={26} />p-01</span>
-            <nav className="topbar-nav">
-              <Link to="/discover" className="tb-discover">discover</Link>
-              <Link to="/login">log in</Link>
-              <Link to="/signup" className="btn btn-small">make yours</Link>
-            </nav>
-          </header>
-        </div>
-      </header>
+      <div className="topbar-wrap">
+        <header className="topbar">
+          <span className="logo"><Logo size={26} />p-01</span>
+          <nav className="topbar-nav">
+            <ThemeToggle />
+            <Link to="/discover" className="tb-discover">discover</Link>
+            <Link to="/login">log in</Link>
+            <Link to="/signup" className="btn btn-small">make yours</Link>
+          </nav>
+        </header>
+      </div>
       <main>
         <section className="hero landing-hero" id="home">
           <div className="landing-copy">

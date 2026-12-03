@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../services/supabase'
 import Logo from '../components/Logo'
+import ThemeToggle from '../components/ThemeToggle'
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -29,6 +30,7 @@ export default function Login() {
 
   return (
     <main className="auth">
+      <div className="auth-mode"><ThemeToggle /></div>
       <span className="star" style={{ top: '14%', left: '12%', fontSize: '1.6rem' }}>✦</span>
       <span className="star" style={{ bottom: '16%', right: '10%', fontSize: '1.2rem', animationDelay: '1.2s' }}>✧</span>
       <div className="auth-card">
