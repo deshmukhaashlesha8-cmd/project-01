@@ -1,27 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { TEMPLATES } from '../templates'
-import { Sticker } from './Stickers'
+import TemplatePreview from './TemplatePreview'
 import { applyTemplate, markInterest } from '../services/templates'
-
-function Preview({ items }) {
-  return (
-    <div className="tpl-prev" aria-hidden="true">
-      {items.map((it, i) => (
-        <div
-          key={i}
-          className={`bi ${it.kind}`}
-          style={{
-            left: `${it.x}%`, top: `${it.y}%`,
-            transform: `translate(-50%,-50%) rotate(${it.rotation || 0}deg) scale(${0.42 * (it.scale || 1)})`,
-            background: it.kind === 'note' ? it.color : undefined,
-          }}
-        >
-          {it.kind === 'sticker' ? <Sticker content={it.content} /> : <p>{it.content}</p>}
-        </div>
-      ))}
-    </div>
-  )
-}
 
 export default function TemplateGallery({ open, onClose, profile, onApplied }) {
   const ref = useRef(null)
@@ -74,7 +54,7 @@ export default function TemplateGallery({ open, onClose, profile, onApplied }) {
           const unlocked = t.price === 0 || owned.includes(t.id)
           return (
             <div className="tpl-card" key={t.id}>
-              <Preview items={t.items} />
+              <TemplatePreview items={t.items} />
               <div className="tpl-top">
                 <b>{t.name}</b>
                 <span className={t.price === 0 ? 'tpl-badge' : unlocked ? 'tpl-badge' : 'tpl-badge paid'}>

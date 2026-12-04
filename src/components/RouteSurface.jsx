@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { savedMode } from '../lib/themeMode'
 
 // pages before login use a white surface (unless dark mode is chosen); universes keep their own look
-const WHITE = ['/', '/login', '/signup', '/forgot', '/reset', '/privacy', '/discover']
+const WHITE = ['/', '/login', '/signup', '/forgot', '/reset', '/privacy', '/discover', '/templates']
 
 export default function RouteSurface() {
   const { pathname } = useLocation()

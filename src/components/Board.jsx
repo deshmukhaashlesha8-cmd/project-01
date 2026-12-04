@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { listItems, addItem, updateItem, removeItem } from '../services/board'
 import { listMemories } from '../services/memories'
-import { Sticker, STICKER_SETS, TABS } from './Stickers'
+import { Sticker, STICKER_SETS, TABS, PAID_STICKERS } from './Stickers'
+import { markInterest } from '../services/templates'
 
 const NOTE_COLORS = ['#F2D5CE', '#E8DCC6', '#EBC1B8', '#D9E4D0']
 const SHAPES = ['round', 'circle', 'arch', 'star']
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n))
 
-export default function Board({ userId, isOwner, maxItems = 40 }) {
+export default function Board({ userId, isOwner, maxItems = 40, unlocked = [] }) {
   const [items, setItems] = useState([])
   const [photos, setPhotos] = useState([])
   const [loading, setLoading] = useState(true)
@@ -84,6 +85,17 @@ export default function Board({ userId, isOwner, maxItems = 40 }) {
     } catch (e) { console.error(e); setError('Could not remove it. Please try again') }
   }
 
+  async function pick(c) {
+    if (PAID_STICKERS.has(c) && !unlocked.includes('pack-glam')) {
+      try {
+        await markInterest('pack-glam')
+        setError('That sticker is in the paid glam pack. We saved your interest ✦')
+      } catch { setError('Please try again') }
+      return
+    }
+    add('sticker', c)
+  }
+
   if (loading) return null
   if (!isOwner && items.length === 0) return null
   const sel = items.find((i) => i.id === selected)
@@ -130,7 +142,7 @@ export default function Board({ userId, isOwner, maxItems = 40 }) {
           {STICKER_SETS[tab] && (
             <div className="tray-row">
               {STICKER_SETS[tab].map((c) => (
-                <button key={c} className="tray-s" onClick={() => add('sticker', c)} aria-label="Add sticker"><Sticker content={c} small /></button>
+                <button key={c} className="tray-s" onClick={() => pick(c)} aria-label="Add sticker"><Sticker content={c} small />{PAID_STICKERS.has(c) && !unlocked.includes('pack-glam') && <i className="lock">🔒</i>}</button>
               ))}
             </div>
           )}

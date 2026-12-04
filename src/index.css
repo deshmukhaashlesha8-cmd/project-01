@@ -408,3 +408,38 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transit
 .tpl-badge.paid { background: var(--wine); color: #fff; border-color: var(--wine); }
 .tpl-card p { margin: 0; font-size: .9rem; color: var(--soft); }
 .tpl-card .btn { justify-self: start; }
+
+/* ---- scroll animation & interactivity ---- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.reveal.in { opacity: 1; transform: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes drop { from { opacity: 0; translate: 0 30px; scale: .92; } }
+@keyframes wob { 25% { rotate: -3deg; } 75% { rotate: 3deg; } }
+.landing-copy > * { animation: rise .8s both; }
+.landing-copy > *:nth-child(2) { animation-delay: .1s; }
+.landing-copy > *:nth-child(3) { animation-delay: .2s; }
+.landing-copy > *:nth-child(4) { animation-delay: .3s; }
+.landing-copy > *:nth-child(5) { animation-delay: .4s; }
+.collage .polaroid { animation: drop .9s both; transition: transform .35s ease; }
+.collage .p2 { animation-delay: .25s; }
+.collage .polaroid:hover { z-index: 3; transform: rotate(0deg) scale(1.05); }
+.sticky:hover { animation: wob .5s; }
+.memory-img { transition: transform .3s ease, opacity .2s; }
+.memory-open:hover .memory-img { transform: rotate(-1.2deg) scale(1.03); }
+.btn { transition: background .2s, transform .15s; }
+.btn:hover { transform: translateY(-1px); }
+.bi:not(.own) { transition: translate .25s ease; }
+.bi:not(.own):hover { translate: 0 -5px; }
+.disc-card, .tpl-card { transition: transform .25s ease, border-color .2s; }
+.disc-card:hover, .tpl-card:hover { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .landing-copy > *, .collage .polaroid, .sticky:hover { animation: none; } }
+
+/* ---- glam stickers & packs ---- */
+.bi.sticker .svgst { display: block; filter: var(--cut); }
+.tray-s { position: relative; }
+.tray-s .lock, .pack-item .lock { position: absolute; right: -2px; top: -4px; font-size: .7rem; font-style: normal; }
+.tray-s:has(.svgst) { background: #fff; border-radius: 10px; padding: 6px 8px; }
+.tray-s .svgst { display: block; }
+.pack-row { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; margin-top: 22px; padding: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+.pack-item { position: relative; display: inline-block; }
+.pack-item .svgst { display: block; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 5px #33272040); }

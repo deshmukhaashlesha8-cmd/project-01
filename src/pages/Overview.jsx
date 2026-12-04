@@ -12,6 +12,7 @@ export default function Overview() {
           <span className="logo"><Logo size={26} />p-01</span>
           <nav className="topbar-nav">
             <ThemeToggle />
+            <Link to="/templates" className="tb-discover">templates</Link>
             <Link to="/discover" className="tb-discover">discover</Link>
             <Link to="/login">log in</Link>
             <Link to="/signup" className="btn btn-small">make yours</Link>
