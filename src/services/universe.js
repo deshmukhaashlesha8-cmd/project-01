@@ -22,21 +22,21 @@ export async function usernameTaken(name) {
   return data
 }
 
-export async function updateVisibility(userId, visibility) {
-  const { error } = await supabase.from('profiles').update({ visibility }).eq('id', userId)
+export async function updateVisibility(userId, visibility, table = 'profiles') {
+  const { error } = await supabase.from(table).update({ visibility }).eq('id', userId)
   if (error) throw error
 }
 
-export async function updateProfile(userId, { universe_name, tagline, about }) {
+export async function updateProfile(userId, { universe_name, tagline, about }, table = 'profiles') {
   const { error } = await supabase
-    .from('profiles')
+    .from(table)
     .update({ universe_name, tagline, about })
     .eq('id', userId)
   if (error) throw error
 }
 
-export async function updateTheme(userId, theme) {
-  const { error } = await supabase.from('profiles').update({ theme }).eq('id', userId)
+export async function updateTheme(userId, theme, table = 'profiles') {
+  const { error } = await supabase.from(table).update({ theme }).eq('id', userId)
   if (error) throw error
 }
 

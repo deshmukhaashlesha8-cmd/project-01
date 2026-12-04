@@ -11,6 +11,7 @@ import Splash from './components/Splash'
 import RouteSurface from './components/RouteSurface'
 import ScrollReveal from './components/ScrollReveal'
 import Templates from './pages/Templates'
+import Wish from './pages/Wish'
 import Universe from './pages/Universe'
 import MyUniverse from './pages/MyUniverse'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -32,6 +33,8 @@ export default function App() {
         <Route path="/forgot" element={<Forgot />} />
         <Route path="/reset" element={<Reset />} />
         <Route path="/u/:username" element={<Universe />} />
+        <Route path="/w/:slug" element={<Universe kind="wish" />} />
+        <Route path="/wish" element={<ProtectedRoute><Wish /></ProtectedRoute>} />
         <Route
           path="/app"
           element={

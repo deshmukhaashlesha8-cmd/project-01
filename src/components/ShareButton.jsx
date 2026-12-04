@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
-export default function ShareButton({ profile }) {
+export default function ShareButton({ profile, base = '/u' }) {
   const [msg, setMsg] = useState('')
   if (profile.visibility === 'private') return null
-  const url = `${window.location.origin}/u/${profile.username}`
+  const url = `${window.location.origin}${base}/${profile.username}`
 
   async function share() {
     try {

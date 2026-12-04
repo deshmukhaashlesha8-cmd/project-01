@@ -1,8 +1,8 @@
 import { supabase } from './supabase'
 
-export async function listItems(userId) {
+export async function listItems(userId, space = 'personal') {
   const { data, error } = await supabase
-    .from('board_items').select('*').eq('user_id', userId).order('created_at')
+    .from('board_items').select('*').eq('user_id', userId).eq('space', space).order('created_at')
   if (error) throw error
   const paths = data.filter((i) => i.kind === 'photo').map((i) => i.content)
   const urls = {}

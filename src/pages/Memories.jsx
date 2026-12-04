@@ -3,7 +3,7 @@ import MemoryCard from '../components/MemoryCard'
 import AddMemory from '../components/AddMemory'
 import { listMemories, addMemory, deleteMemory } from '../services/memories'
 
-export default function Memories({ userId, isOwner }) {
+export default function Memories({ userId, isOwner, space = 'personal' }) {
   const [memories, setMemories] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -14,7 +14,7 @@ export default function Memories({ userId, isOwner }) {
 
   async function load() {
     try {
-      setMemories(await listMemories(userId))
+      setMemories(await listMemories(userId, space))
       setError('')
     } catch (e) {
       console.error(e)
@@ -38,7 +38,7 @@ export default function Memories({ userId, isOwner }) {
   async function handleAdd(data) {
     const list = data.files.length ? data.files : [null]
     for (const file of list) {
-      await addMemory({ title: data.title, date: data.date, collection: data.collection, file })
+      await addMemory({ title: data.title, date: data.date, collection: data.collection, file, space })
     }
     await load()
     setFilter('all')

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { listSongs, addSong, deleteSong } from '../services/songs'
 
-export default function OnRepeat({ userId, isOwner }) {
+export default function OnRepeat({ userId, isOwner, space = 'personal' }) {
   const [songs, setSongs] = useState([])
   const [loading, setLoading] = useState(true)
   const [cur, setCur] = useState(0)
@@ -14,7 +14,7 @@ export default function OnRepeat({ userId, isOwner }) {
 
   async function load() {
     try {
-      setSongs(await listSongs(userId))
+      setSongs(await listSongs(userId, space))
       setError('')
     } catch (e) {
       console.error(e)
@@ -37,7 +37,7 @@ export default function OnRepeat({ userId, isOwner }) {
     setBusy(true)
     setError('')
     try {
-      await addSong({ title, artist, url })
+      await addSong({ title, artist, url, space })
       setTitle('')
       setArtist('')
       setUrl('')

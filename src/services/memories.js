@@ -41,11 +41,12 @@ async function shrink(file, max = 1600) {
 }
 
 // only the memories of ONE universe (the owner's user id)
-export async function listMemories(userId) {
+export async function listMemories(userId, space = 'personal') {
   const { data, error } = await supabase
     .from('memories')
     .select('*')
     .eq('user_id', userId)
+    .eq('space', space)
     .order('created_at', { ascending: false })
   if (error) throw error
 
@@ -63,7 +64,7 @@ export async function listMemories(userId) {
   return data.map((m) => ({ ...m, photoUrl: m.photo_path ? urls[m.photo_path] : null }))
 }
 
-export async function addMemory({ title, date, collection, file }) {
+export async function addMemory({ title, date, collection, file, space = 'personal' }) {
   let photo_path = null
   if (file) {
     try {
@@ -84,7 +85,7 @@ export async function addMemory({ title, date, collection, file }) {
     const ext = body === file
       ? file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg'
       : 'jpg'
-    photo_path = `${userData.user.id}/${crypto.randomUUID()}.${ext}`
+    photo_path = `${userData.user.id}${space === 'wish' ? '/wish' : ''}/${crypto.randomUUID()}.${ext}`
     const { error: uploadError } = await supabase.storage
       .from('photos')
       .upload(photo_path, body, { contentType: body.type || file.type })
@@ -92,7 +93,7 @@ export async function addMemory({ title, date, collection, file }) {
   }
   const { error } = await supabase
     .from('memories')
-    .insert({ title, memory_date: date, collection, photo_path })
+    .insert({ title, memory_date: date, collection, photo_path, space })
   if (error) {
     if (photo_path) await supabase.storage.from('photos').remove([photo_path])
     throw error

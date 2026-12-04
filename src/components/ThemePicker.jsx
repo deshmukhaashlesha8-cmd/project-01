@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { PALETTES } from '../theme'
 import { updateTheme } from '../services/universe'
 
-export default function ThemePicker({ profile, onChange }) {
+export default function ThemePicker({ profile, onChange, table = 'profiles' }) {
   const [error, setError] = useState('')
   async function pick(k) {
     if (k === (profile.theme || 'cherry')) return
     try {
-      await updateTheme(profile.id, k)
+      await updateTheme(profile.id, k, table)
       setError('')
       onChange(k)
     } catch (e) {

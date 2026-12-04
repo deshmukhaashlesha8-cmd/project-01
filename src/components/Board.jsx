@@ -8,7 +8,7 @@ const NOTE_COLORS = ['#F2D5CE', '#E8DCC6', '#EBC1B8', '#D9E4D0']
 const SHAPES = ['round', 'circle', 'arch', 'star']
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n))
 
-export default function Board({ userId, isOwner, maxItems = 40, unlocked = [] }) {
+export default function Board({ userId, isOwner, maxItems = 40, unlocked = [], space = 'personal' }) {
   const [items, setItems] = useState([])
   const [photos, setPhotos] = useState([])
   const [loading, setLoading] = useState(true)
@@ -20,12 +20,12 @@ export default function Board({ userId, isOwner, maxItems = 40, unlocked = [] })
   const drag = useRef(null)
 
   useEffect(() => {
-    listItems(userId)
+    listItems(userId, space)
       .then(setItems)
       .catch((e) => { console.error(e); setError('Could not load the board. Please refresh.') })
       .finally(() => setLoading(false))
     if (isOwner) {
-      listMemories(userId).then((m) => setPhotos(m.filter((x) => x.photoUrl).slice(0, 12))).catch(console.error)
+      listMemories(userId, space).then((m) => setPhotos(m.filter((x) => x.photoUrl).slice(0, 12))).catch(console.error)
     }
   }, [userId, isOwner])
 
@@ -34,7 +34,7 @@ export default function Board({ userId, isOwner, maxItems = 40, unlocked = [] })
     setError('')
     try {
       const saved = await addItem({
-        kind, content, color: color || '#F2D5CE',
+        kind, content, space, color: color || '#F2D5CE',
         x: 30 + Math.random() * 40, y: 30 + Math.random() * 40,
         rotation: Math.round(Math.random() * 20 - 10),
       })

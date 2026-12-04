@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { updateProfile } from '../services/universe'
 
-export default function EditProfile({ profile, onSaved }) {
+export default function EditProfile({ profile, onSaved, table = 'profiles' }) {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
   const [tagline, setTagline] = useState('')
@@ -27,7 +27,7 @@ export default function EditProfile({ profile, onSaved }) {
     setBusy(true)
     setError('')
     try {
-      await updateProfile(profile.id, patch)
+      await updateProfile(profile.id, patch, table)
       onSaved(patch)
       setOpen(false)
     } catch (err) {

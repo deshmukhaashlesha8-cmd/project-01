@@ -3,7 +3,7 @@ import { TEMPLATES } from '../templates'
 import TemplatePreview from './TemplatePreview'
 import { applyTemplate, markInterest } from '../services/templates'
 
-export default function TemplateGallery({ open, onClose, profile, onApplied }) {
+export default function TemplateGallery({ open, onClose, profile, onApplied, space = 'personal' }) {
   const ref = useRef(null)
   const [busy, setBusy] = useState('')
   const [msg, setMsg] = useState('')
@@ -21,7 +21,7 @@ export default function TemplateGallery({ open, onClose, profile, onApplied }) {
     setBusy(t.id)
     setMsg('')
     try {
-      await applyTemplate(profile.id, t)
+      await applyTemplate(profile.id, t, space)
       onApplied({ theme: t.theme, tagline: t.tagline, about: t.about })
       onClose()
     } catch (e) {

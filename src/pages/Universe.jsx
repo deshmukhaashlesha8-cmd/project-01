@@ -15,10 +15,17 @@ import { PALETTES } from '../theme'
 import VisibilityPicker from '../components/VisibilityPicker'
 import EditProfile from '../components/EditProfile'
 import useSession from '../hooks/useSession'
-import { getProfileByUsername } from '../services/universe'
+import { getProfileByUsername, getMyProfile } from '../services/universe'
+import { getWishBySlug } from '../services/wish'
 
-export default function Universe() {
-  const { username } = useParams()
+export default function Universe({ kind = 'personal' }) {
+  const params = useParams()
+  const username = params.username || params.slug
+  const wish = kind === 'wish'
+  const table = wish ? 'wish_universes' : 'profiles'
+  const space = wish ? 'wish' : 'personal'
+  const base = wish ? '/w' : '/u'
+  const [account, setAccount] = useState(null)
   const { session, loading: authLoading } = useSession()
   const [profile, setProfile] = useState(null)
   const [state, setState] = useState('loading') // loading | ready | missing | error
@@ -46,7 +53,7 @@ export default function Universe() {
     if (authLoading) return
     let alive = true
     setState('loading')
-    getProfileByUsername(username)
+    ;(wish ? getWishBySlug(username) : getProfileByUsername(username))
       .then((p) => {
         if (!alive) return
         setProfile(p)
@@ -60,6 +67,11 @@ export default function Universe() {
       alive = false
     }
   }, [username, authLoading, userId])
+
+  useEffect(() => {
+    if (!wish || !userId) return
+    getMyProfile(userId).then(setAccount).catch(console.error)
+  }, [wish, userId])
 
   useEffect(() => {
     if (!profile) return
@@ -79,17 +91,18 @@ export default function Universe() {
     return (
       <main className="center">
         <h1>no universe here</h1>
-        <p>@{username} does not exist, or it is private.</p>
+        <p>{wish ? `/w/${username}` : `@${username}`} does not exist, or it is private.</p>
         <Link to="/signup" className="btn">make your universe</Link>
       </main>
     )
   }
 
   const isOwner = userId === profile.id
+  const unlocked = (wish ? account?.templates : profile.templates) || []
 
   return (
     <>
-      <Header isOwner={isOwner} signedIn={!!session} />
+      <Header isOwner={isOwner} signedIn={!!session} kind={kind} />
       <main>
         {isOwner && (
           <>
@@ -104,27 +117,31 @@ export default function Universe() {
               </div>
             <VisibilityPicker
               profile={profile}
+              table={table}
+              base={base}
               onChange={(visibility) => setProfile({ ...profile, visibility })}
             />
-            <AvatarPicker profile={profile} src={avatarSrc} onChange={(avatar_path) => setProfile({ ...profile, avatar_path })} />
-            <ThemePicker profile={profile} onChange={(theme) => setProfile({ ...profile, theme })} />
+            {!wish && <AvatarPicker profile={profile} src={avatarSrc} onChange={(avatar_path) => setProfile({ ...profile, avatar_path })} />}
+            <ThemePicker profile={profile} table={table} onChange={(theme) => setProfile({ ...profile, theme })} />
             <EditProfile
               profile={profile}
+              table={table}
               onSaved={(patch) => setProfile({ ...profile, ...patch })}
             />
             </aside>
             <TemplateGallery
               open={tplOpen}
               onClose={() => setTplOpen(false)}
-              profile={profile}
+              profile={{ ...profile, templates: unlocked }}
+              space={space}
               onApplied={(p) => { setProfile({ ...profile, ...p }); setBoardKey((k) => k + 1) }}
             />
           </>
         )}
-        <Home profile={profile} avatar={avatarSrc} />
-        <Board key={boardKey} userId={profile.id} isOwner={isOwner} maxItems={profile.max_board_items || 40} unlocked={profile.templates || []} />
-        <Memories userId={profile.id} isOwner={isOwner} />
-        <OnRepeat userId={profile.id} isOwner={isOwner} />
+        <Home profile={profile} avatar={avatarSrc} base={base} />
+        <Board key={boardKey} userId={profile.id} space={space} isOwner={isOwner} maxItems={profile.max_board_items || 40} unlocked={unlocked} />
+        <Memories userId={profile.id} space={space} isOwner={isOwner} />
+        <OnRepeat userId={profile.id} space={space} isOwner={isOwner} />
         <About profile={profile} isOwner={isOwner} />
         {!isOwner && (
           <section className="footer-cta">

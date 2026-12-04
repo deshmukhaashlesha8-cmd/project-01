@@ -7,19 +7,19 @@ const OPTIONS = [
   { value: 'public', label: 'public', hint: 'Anyone with your link can see it, and it can appear on Discover.' },
 ]
 
-export default function VisibilityPicker({ profile, onChange }) {
+export default function VisibilityPicker({ profile, onChange, table = 'profiles', base = '/u' }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
   const current = OPTIONS.find((o) => o.value === profile.visibility) || OPTIONS[1]
-  const link = `${window.location.origin}/u/${profile.username}`
+  const link = `${window.location.origin}${base}/${profile.username}`
 
   async function pick(value) {
     if (value === profile.visibility || busy) return
     setBusy(true)
     setError('')
     try {
-      await updateVisibility(profile.id, value)
+      await updateVisibility(profile.id, value, table)
       onChange(value)
     } catch (e) {
       console.error(e)
